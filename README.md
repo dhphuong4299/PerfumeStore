@@ -61,7 +61,7 @@ NoirEssence là website thương mại điện tử được phát triển nhằ
 ## Thành viên thực hiện
 
 - Phương Đinh Hoàng
-- (Tên thành viên còn lại)
+- Nguyễn Trần Tấn Phát
 
 ---
 
