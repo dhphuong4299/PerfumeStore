@@ -1,0 +1,122 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<link rel="stylesheet"
+      href="~/css/admin.css"
+      asp-append-version="true" />
+
+<div class="admin-page">
+
+    <!-- HEADER -->
+
+    <div class="admin-header">
+
+        <div>
+
+            <h1>Dashboard Admin</h1>
+
+            <p>
+                Tổng quan hệ thống Noir Essence
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <!-- PRODUCTS -->
+
+        <div class="stats-card">
+
+            <div class="stats-icon">
+                📦
+            </div>
+
+            <div>
+
+                <h2>
+                    @ViewBag.TotalProducts
+                </h2>
+
+                <p>
+                    Sản phẩm
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ORDERS -->
+
+        <div class="stats-card">
+
+            <div class="stats-icon">
+                🧾
+            </div>
+
+            <div>
+
+                <h2>
+                    @ViewBag.TotalOrders
+                </h2>
+
+                <p>
+                    Đơn hàng
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CUSTOMERS -->
+
+        <div class="stats-card">
+
+            <div class="stats-icon">
+                👤
+            </div>
+
+            <div>
+
+                <h2>
+                    @ViewBag.TotalCustomers
+                </h2>
+
+                <p>
+                    Khách hàng
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- REVENUE -->
+
+        <div class="stats-card revenue-card">
+
+            <div class="stats-icon">
+                💰
+            </div>
+
+            <div>
+
+                <h2>
+                    @String.Format("{0:N0}",
+                        ViewBag.TotalRevenue) VNĐ
+                </h2>
+
+                <p>
+                    Doanh thu
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

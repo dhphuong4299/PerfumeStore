@@ -1,0 +1,257 @@
+﻿@model NoirEssence.Models.Product
+
+<link rel="stylesheet" href="~/css/product-detail.css" />
+
+<div class="detail-page">
+
+    <div class="premium-detail-container">
+
+        <!-- IMAGE -->
+
+        <div class="premium-detail-image">
+
+            <img src="@Model.ImageUrl" />
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="premium-detail-info">
+
+            <span class="detail-brand">
+
+                @Model.Brand
+
+            </span>
+
+            <h1>
+
+                @Model.Name
+
+            </h1>
+
+            <!-- RATING -->
+
+            <div class="detail-rating">
+
+                ⭐⭐⭐⭐⭐
+
+                <span>
+                    Luxury Fragrance
+                </span>
+
+            </div>
+
+            <!-- PRICE -->
+
+            <div class="detail-price">
+
+                @(Model.Price.ToString("N0")) VNĐ
+
+            </div>
+
+            <!-- DESC -->
+
+            <p class="detail-description">
+
+                @Model.Description
+
+            </p>
+
+            <!-- STOCK -->
+
+            <div class="detail-stock">
+
+                Còn lại:
+                @Model.Stock sản phẩm
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="detail-actions">
+
+                <button class="premium-cart-btn"
+                        onclick="addToCart(@Model.Id)">
+
+                    🛒 Thêm vào giỏ hàng
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REVIEWS -->
+
+    <div class="review-section">
+
+        <h2>
+            Đánh giá sản phẩm
+        </h2>
+
+        <!-- FORM -->
+
+        <form method="post"
+              action="/Products/AddReview"
+              class="review-form">
+
+            <input type="hidden"
+                   name="productId"
+                   value="@Model.Id" />
+
+            <textarea name="comment"
+                      placeholder="Viết đánh giá..."
+                      required>
+        </textarea>
+
+            <select name="rating">
+
+                <option value="5">
+                    ⭐⭐⭐⭐⭐
+                </option>
+
+                <option value="4">
+                    ⭐⭐⭐⭐
+                </option>
+
+                <option value="3">
+                    ⭐⭐⭐
+                </option>
+
+                <option value="2">
+                    ⭐⭐
+                </option>
+
+                <option value="1">
+                    ⭐
+                </option>
+
+            </select>
+
+            <button type="submit">
+
+                Gửi đánh giá
+
+            </button>
+
+        </form>
+
+        <!-- LIST -->
+
+        <div class="review-list">
+
+            @foreach (var review in ViewBag.Reviews)
+            {
+                <div class="review-card">
+
+                    <div class="review-top">
+
+                        <strong>
+                            @review.Username
+                        </strong>
+
+                        <span>
+                            @review.Rating ⭐
+                        </span>
+
+                    </div>
+
+                    <p>
+                        @review.Comment
+                    </p>
+
+                    <small>
+                        @review.CreatedAt
+                    </small>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- RELATED -->
+
+    <div class="related-section">
+
+        <h2>Sản phẩm liên quan</h2>
+
+        <div class="related-grid">
+
+            @foreach (var item in ViewBag.RelatedProducts)
+            {
+                <div class="related-card">
+
+                    <img src="@item.ImageUrl" />
+
+                    <h4>@item.Name</h4>
+
+                    <p>
+                        @item.Price.ToString("N0") VNĐ
+                    </p>
+
+                    <a href="/Products/Detail/@item.Id">
+                        Xem chi tiết
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+<div id="toast-box"></div>
+
+<script>
+
+    async function addToCart(id)
+    {
+        const response = await fetch('/Cart/AddToCartAjax?id=' + id,
+        {
+            method: 'POST'
+        });
+
+        const data = await response.json();
+
+        if(data.success)
+        {
+            showToast(data.message);
+
+            updateCartCount();
+        }
+    }
+
+    function showToast(message)
+    {
+        const toast = document.createElement('div');
+
+        toast.className = 'toast';
+
+        toast.innerHTML = '✅ ' + message;
+
+        document.getElementById('toast-box')
+            .appendChild(toast);
+
+        setTimeout(() =>
+        {
+            toast.remove();
+        }, 3000);
+    }
+
+    async function updateCartCount()
+    {
+        const response = await fetch('/Cart/GetCartCount');
+
+        const count = await response.text();
+
+        document.getElementById('cart-count')
+            .innerText = count;
+    }
+
+</script>

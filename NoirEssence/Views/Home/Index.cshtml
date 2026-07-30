@@ -1,0 +1,165 @@
+﻿@model List<NoirEssence.Models.Product>
+@{
+    var brands = ViewBag.Brands as List<string> ?? new List<string>();
+}
+<!-- NAVBAR -->
+<!-- HERO -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+
+            Luxury Fragrance Collection
+
+        </span>
+
+        <h1>
+
+            Discover The Art
+            <br />
+
+            Of Luxury Perfume
+
+        </h1>
+
+        <p>
+
+            Trải nghiệm bộ sưu tập nước hoa
+            cao cấp dành cho phong cách
+            sang trọng và đẳng cấp.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#products"
+               class="hero-btn primary-btn">
+
+                Khám phá ngay
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<h2 style="text-align:center; color:#d4af37;">Sản phẩm nổi bật</h2>
+
+<form method="get"
+      asp-controller="Home"
+      asp-action="Index"
+      class="filter-bar">
+
+    <input type="text"
+           name="search"
+           value="@Context.Request.Query["search"]"
+           placeholder="Tìm kiếm nước hoa..." />
+
+    <select name="brand">
+
+        <option value="">
+            Tất cả hãng
+        </option>
+
+        @foreach (var brand in brands)
+        {
+            <option value="@brand">
+                @brand
+            </option>
+        }
+
+    </select>
+
+    <select name="sort">
+
+        <option value="">Sắp xếp</option>
+
+        <option value="price_asc">
+            Giá tăng dần
+        </option>
+
+        <option value="price_desc">
+            Giá giảm dần
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Tìm kiếm
+    </button>
+
+</form>
+
+<div class="product-grid" id="products">
+    @foreach (var item in Model)
+    {
+        <div class="card">
+
+            <a href="/Products/Detail/@item.Id"
+               class="product-image">
+
+                <img src="@item.ImageUrl" />
+
+            </a>
+
+            <div class="card-content">
+
+                <h3 class="product-title">
+
+                    <a href="/Products/Detail/@item.Id">
+                        @item.Name
+                    </a>
+
+                </h3>
+
+                <p class="product-brand">
+                    @item.Brand
+                </p>
+
+                <p class="price">
+                    @item.Price.ToString("N0") VNĐ
+                </p>
+
+                <button class="add-cart-btn"
+                        onclick="addToCart(@item.Id)">
+
+                    Thêm giỏ hàng
+
+                </button>
+
+            </div>
+
+        </div>
+    }
+</div>
+<!-- PAGINATION -->
+
+<div class="pagination">
+
+    @for (int i = 1;
+        i <= ViewBag.TotalPages;
+        i++)
+    {
+        <a href="?page=@i
+            &search=@Context.Request.Query["search"]
+            &brand=@Context.Request.Query["brand"]
+            &sort=@Context.Request.Query["sort"]"
+
+           class="@(ViewBag.CurrentPage == i
+                           ? "active-page"
+                           : "")">
+
+            @i
+
+        </a>
+    }
+
+</div>
+

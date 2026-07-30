@@ -1,0 +1,93 @@
+﻿@model NoirEssence.Models.Product
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<link rel="stylesheet"
+      href="~/css/admin.css"
+      asp-append-version="true" />
+
+<div class="admin-form">
+
+    <h2>
+        Thêm sản phẩm
+    </h2>
+
+    <form method="post"
+          enctype="multipart/form-data">
+
+        <!-- NAME -->
+
+        <label>
+            Tên sản phẩm
+        </label>
+
+        <input asp-for="Name"
+               placeholder="Ví dụ: Dior Sauvage" />
+
+        <!-- BRAND -->
+
+        <label>
+            Thương hiệu
+        </label>
+
+        <input asp-for="Brand"
+               placeholder="Ví dụ: Dior" />
+
+        <!-- PRICE -->
+
+        <label>
+            Giá sản phẩm
+        </label>
+
+        <input asp-for="Price"
+               placeholder="Ví dụ: 2500000" />
+
+        <!-- STOCK -->
+
+        <label>
+            Số lượng tồn kho
+        </label>
+
+        <input asp-for="Stock"
+               placeholder="Ví dụ: 20" />
+
+        <!-- CATEGORY -->
+
+        <label>
+            Danh mục
+        </label>
+
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories">
+        </select>
+
+        <!-- DESCRIPTION -->
+
+        <label>
+            Mô tả sản phẩm
+        </label>
+
+        <textarea asp-for="Description"
+                  placeholder="Nhập mô tả chi tiết về sản phẩm...">
+        </textarea>
+
+        <!-- IMAGE -->
+
+        <label>
+            Hình ảnh sản phẩm
+        </label>
+
+        <input type="file"
+               name="ImageFile" />
+
+        <button type="submit">
+
+            Thêm sản phẩm
+
+        </button>
+
+    </form>
+
+</div>

@@ -1,0 +1,121 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+
+    <h1>
+        Thống kê doanh thu
+    </h1>
+
+    <p>
+        Phân tích hoạt động hệ thống Noir Essence
+    </p>
+
+</div>
+
+<!-- CHART -->
+
+<div class="chart-card">
+
+    <div class="chart-header">
+
+        <h2>
+            Doanh thu 7 ngày gần đây
+        </h2>
+
+    </div>
+
+    <canvas id="revenueChart"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const ctx =
+    document.getElementById(
+    'revenueChart'
+    );
+
+    new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+    labels: [
+    'T2',
+    'T3',
+    'T4',
+    'T5',
+    'T6',
+    'T7',
+    'CN'
+    ],
+
+    datasets: [{
+
+    label: 'Doanh thu',
+
+    data: [
+    12,
+    19,
+    8,
+    15,
+    22,
+    30,
+    26
+    ],
+
+    borderColor: '#d4af37',
+
+    backgroundColor:
+    'rgba(212,175,55,0.15)',
+
+    tension: 0.4,
+
+    fill: true
+    }]
+    },
+
+    options: {
+
+    responsive: true,
+
+    plugins: {
+
+    legend: {
+    labels: {
+    color: 'white'
+    }
+    }
+    },
+
+    scales: {
+
+    x: {
+    ticks: {
+    color: '#999'
+    },
+
+    grid: {
+    color: '#222'
+    }
+    },
+
+    y: {
+    ticks: {
+    color: '#999'
+    },
+
+    grid: {
+    color: '#222'
+    }
+    }
+    }
+    }
+    });
+
+</script>

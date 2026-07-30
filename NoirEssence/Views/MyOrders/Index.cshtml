@@ -1,0 +1,97 @@
+﻿@model List<NoirEssence.Models.Order>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<div class="container">
+
+    <!-- TITLE -->
+
+    <div class="page-header">
+
+        <h1 class="page-title">
+            Đơn hàng của tôi
+        </h1>
+
+        <p class="page-subtitle">
+            Theo dõi lịch sử mua sắm tại Noir Essence
+        </p>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="orders-table-wrapper">
+
+        <table class="orders-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã đơn</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Ngày đặt</th>
+
+                    <th>Trạng thái</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            #@item.Id
+                        </td>
+
+                        <td class="price-col">
+
+                            @(item.TotalAmount.ToString("N0")) VNĐ
+
+                        </td>
+
+                        <td>
+
+                            @(item.CreatedAt.ToString("dd/MM/yyyy"))
+
+                        </td>
+
+                        <td>
+
+                            @if (item.Status == "Đã xác nhận")
+                            {
+                                <span class="status-badge confirmed">
+
+                                    Đã xác nhận
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge pending">
+
+                                    Chờ xác nhận
+
+                                </span>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

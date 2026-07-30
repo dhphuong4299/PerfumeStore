@@ -1,0 +1,54 @@
+﻿@model NoirEssence.Models.User
+
+<link rel="stylesheet"
+      href="~/css/site.css"
+      asp-append-version="true" />
+
+<div class="login-container">
+
+    <form method="post"
+          class="login-form">
+
+        <h2>
+            Đăng ký tài khoản
+        </h2>
+
+        <input asp-for="Username"
+               placeholder="Tên đăng nhập" />
+        <input asp-for="Email"
+               placeholder="Email" />
+
+        <input asp-for="Password"
+               type="password"
+               placeholder="Mật khẩu" />
+
+        <button type="submit">
+
+            Đăng ký
+
+        </button>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="error">
+                @ViewBag.Error
+            </p>
+        }
+
+        <p style="margin-top:20px;
+            text-align:center;">
+
+            Đã có tài khoản?
+
+            <a href="/Account/Login"
+               style="color:#d4af37;">
+
+                Đăng nhập
+
+            </a>
+
+        </p>
+
+    </form>
+
+</div>

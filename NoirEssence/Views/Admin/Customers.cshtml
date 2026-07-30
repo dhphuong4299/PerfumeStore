@@ -1,0 +1,85 @@
+﻿@model List<NoirEssence.Models.User>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+
+    <h1>
+        Quản lý khách hàng
+    </h1>
+
+    <p>
+        Danh sách người dùng hệ thống
+    </p>
+
+</div>
+
+<div class="table-wrapper">
+
+    <table class="product-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Tên hiển thị</th>
+
+                <th>Email</th>
+
+                <th>Role</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var user in Model)
+            {
+                <tr>
+
+                    <td>
+                        #@user.Id
+                    </td>
+
+                    <td>
+                        @user.Username
+                    </td>
+
+                    <td>
+                        @user.Email
+                    </td>
+
+                    <td>
+
+                        @if (user.Role == "Admin")
+                        {
+                            <span class="role-badge admin-role">
+
+                                Admin
+
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="role-badge user-role">
+
+                                User
+
+                            </span>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

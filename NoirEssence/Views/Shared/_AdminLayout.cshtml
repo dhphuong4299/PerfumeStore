@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin - Noir Essence</title>
+
+    <link rel="stylesheet"
+          href="~/css/admin.css" />
+
+</head>
+
+<body class="admin-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            Noir<br />
+            Essence
+
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/Admin/Dashboard">
+                📊 Dashboard
+            </a>
+
+            <a href="/Products">
+                📦 Sản phẩm
+            </a>
+
+            <a href="/Orders">
+                🧾 Đơn hàng
+            </a>
+
+            <a href="/Admin/Customers">
+                👤 Khách hàng
+            </a>
+
+            <a href="/Admin/Analytics">
+                📈 Thống kê
+            </a>
+
+            <a href="/Account/Logout">
+                🚪 Đăng xuất
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTENT -->
+
+    <main class="main-content">
+
+        @RenderBody()
+
+    </main>
+
+</body>
+
+</html>

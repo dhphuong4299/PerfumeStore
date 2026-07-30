@@ -1,0 +1,135 @@
+﻿@model List<NoirEssence.Models.Order>
+@{
+    Layout = "_AdminLayout";
+}
+<link rel="stylesheet"
+      href="~/css/admin.css"
+      asp-append-version="true" />
+
+<div class="admin-page">
+
+    <div class="admin-header">
+
+        <div>
+            <h1>Quản lý đơn hàng</h1>
+
+            <p>
+                Theo dõi toàn bộ đơn hàng hệ thống
+            </p>
+        </div>
+
+    </div>
+
+    <div class="orders-table-wrapper">
+
+        <table class="orders-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Mã đơn</th>
+
+                    <th>Khách hàng</th>
+
+                    <th>SĐT</th>
+
+                    <th>Địa chỉ</th>
+
+                    <th>Tổng tiền</th>
+
+                    <th>Ngày đặt</th>
+
+                    <th>Trạng thái</th>
+
+                    <th>Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            #@item.Id
+                        </td>
+
+                        <td>
+                            @item.CustomerName
+                        </td>
+
+                        <td>
+                            @item.Phone
+                        </td>
+
+                        <td class="address-col">
+                            @item.Address
+                        </td>
+
+                        <td class="price-col">
+                            @item.TotalAmount.ToString("N0") VNĐ
+                        </td>
+
+                        <td>
+                            @item.CreatedAt.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+
+                            @if (item.Status == "Chờ xác nhận")
+                            {
+                                <div class="order-status-group">
+
+                                    <span class="status-badge pending">
+
+                                        Chờ xác nhận
+
+                                    </span>
+
+                                    <a href="/Orders/Confirm/@item.Id"
+                                       class="confirm-btn">
+
+                                        Xác nhận
+
+                                    </a>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="status-badge confirmed">
+
+                                    Đã xác nhận
+
+                                </span>
+                            }
+
+                        </td>
+                        <td>
+
+                                <a href="/Orders/Detail/@item.Id"
+                                   class="detail-order-btn">
+
+                                    Chi tiết
+
+                                </a>
+
+                        </td>
+                        
+
+                    </tr>
+                    
+                }
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

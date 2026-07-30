@@ -1,0 +1,261 @@
+﻿@model IEnumerable<NoirEssence.Models.Product>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="product-page">
+
+    <div class="page-header">
+
+        <div>
+            <h1 class="page-title">
+                Quản lý sản phẩm
+            </h1>
+
+            <p class="page-subtitle">
+                Quản lý toàn bộ nước hoa trong hệ thống
+            </p>
+        </div>
+
+        <button class="add-btn"
+                onclick="window.location.href='/Products/Create'">
+
+            + Thêm sản phẩm
+
+        </button>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="filter-bar">
+
+        <form method="get"
+              class="search-form">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Tìm sản phẩm..." />
+
+            <select name="brand">
+
+                <option value="">
+                    Tất cả hãng
+                </option>
+
+                <option>Dior</option>
+
+                <option>Chanel</option>
+
+                <option>YSL</option>
+
+                <option>Versace</option>
+
+            </select>
+
+            <button type="submit">
+                Tìm kiếm
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="product-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Ảnh</th>
+
+                    <th>Tên</th>
+
+                    <th>Hãng</th>
+
+                    <th>Giá</th>
+
+                    <th>Tồn kho</th>
+
+                    <th>Thao tác</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+
+                            <img src="@item.ImageUrl"
+                                 class="product-thumb" />
+
+                        </td>
+
+                        <td>
+
+                            <div class="product-name">
+                                @item.Name
+                            </div>
+
+                        </td>
+
+                        <td>
+                            @item.Brand
+                        </td>
+
+                        <td class="price">
+
+                            @item.Price.ToString("N0") VNĐ
+
+                        </td>
+
+                        <td>
+
+                            @if (item.Stock > 10)
+                            {
+                                <span class="stock in-stock">
+                                    Còn hàng
+                                </span>
+                            }
+                            else if (item.Stock > 0)
+                            {
+                                <span class="stock low-stock">
+                                    Sắp hết
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="stock out-stock">
+                                    Hết hàng
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button class="detail-btn"
+                                        onclick="openModal(
+                                    '@item.ImageUrl',
+                                    '@item.Name',
+                                    '@item.Brand',
+                                    '@item.Price',
+                                    '@item.Stock',
+                                    '@item.Description'
+                                    )">
+
+                                    Chi tiết
+
+                                </button>
+
+                                <a href="/Products/Edit/@item.Id"
+                                   class="edit-btn">
+
+                                    Sửa
+
+                                </a>
+
+                                <form asp-action="Delete"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+
+                                    <button type="submit"
+                                            class="delete-btn">
+
+                                        Xóa
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="productModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn"
+              onclick="closeModal()">
+
+            &times;
+
+        </span>
+
+        <img id="modalImage"
+             class="modal-image" />
+
+        <h2 id="modalName"></h2>
+
+        <div class="modal-brand"
+             id="modalBrand"></div>
+
+        <div class="modal-price"
+             id="modalPrice"></div>
+
+        <div class="modal-stock"
+             id="modalStock"></div>
+
+        <p class="modal-description"
+           id="modalDescription"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+    function openModal(image, name, brand, price, stock, description) {
+
+        document.getElementById("productModal").style.display = "flex";
+
+        document.getElementById("modalImage").src = image;
+
+        document.getElementById("modalName").innerText = name;
+
+        document.getElementById("modalBrand").innerText =
+            "Thương hiệu: " + brand;
+
+        document.getElementById("modalPrice").innerText =
+            Number(price).toLocaleString() + " VNĐ";
+
+        document.getElementById("modalStock").innerText =
+            "Kho: " + stock;
+
+        document.getElementById("modalDescription").innerText =
+            description;
+    }
+
+    function closeModal() {
+
+        document.getElementById("productModal").style.display = "none";
+    }
+
+</script>

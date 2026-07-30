@@ -1,0 +1,95 @@
+﻿@model List<NoirEssence.Models.CartItem>
+
+<link rel="stylesheet" href="~/css/cart.css" />
+
+<div class="cart-page">
+
+    <div class="cart-container">
+
+        <div class="cart-left">
+
+            <h1>Giỏ hàng của bạn</h1>
+
+            @foreach (var item in Model)
+            {
+                <div class="cart-item">
+
+                    <img src="@item.Product.ImageUrl" />
+
+                    <div class="cart-info">
+
+                        <h2>@item.Product.Name</h2>
+
+                        <p>@item.Product.Brand</p>
+
+                        <div class="price">
+                            @item.Price.ToString("N0") VNĐ
+                        </div>
+
+                    </div>
+
+                    <div class="quantity-box">
+
+                        <a href="/Cart/Decrease/@item.Id">-</a>
+
+                        <span>@item.Quantity</span>
+
+                        <a href="/Cart/Increase/@item.Id">+</a>
+
+                    </div>
+
+                    <div class="cart-total">
+                        @((item.Price * item.Quantity).ToString("N0")) VNĐ
+                    </div>
+
+                    <a class="remove-btn"
+                       href="/Cart/Remove/@item.Id">
+                        X
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="cart-right">
+
+            <div class="summary-card">
+
+                <h2>Tổng đơn hàng</h2>
+
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+
+                    <span>
+                        @Model.Sum(x => x.Price * x.Quantity).ToString("N0") VNĐ
+                    </span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Vận chuyển</span>
+                    <span>Miễn phí</span>
+                </div>
+
+                <hr />
+
+                <div class="summary-total">
+                    <span>Tổng cộng</span>
+
+                    <span>
+                        @Model.Sum(x => x.Price * x.Quantity).ToString("N0") VNĐ
+                    </span>
+                </div>
+
+                <a href="/Checkout/Index"
+                   class="checkout-btn">
+                    Tiến hành thanh toán
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

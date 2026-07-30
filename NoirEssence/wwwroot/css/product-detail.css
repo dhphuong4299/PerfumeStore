@@ -1,0 +1,186 @@
+﻿.detail-page {
+    background: #050505;
+    color: white;
+    min-height: 100vh;
+    padding: 60px;
+}
+
+.detail-container {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+/* IMAGE */
+
+.detail-image {
+    flex: 1;
+}
+
+    .detail-image img {
+        width: 100%;
+        border-radius: 30px;
+        background: #111;
+        padding: 40px;
+    }
+
+/* INFO */
+
+.detail-info {
+    flex: 1;
+}
+
+.stock-badge {
+    display: inline-block;
+    background: #1d4d2d;
+    color: #4cff8f;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+}
+
+.detail-info h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.brand {
+    color: #aaa;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 42px;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.description {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* NOTES */
+
+.notes h3 {
+    margin-bottom: 15px;
+}
+
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .note-tags span {
+        background: #111;
+        border: 1px solid #333;
+        padding: 10px 16px;
+        border-radius: 999px;
+    }
+
+/* BUTTON */
+
+.add-cart-btn {
+    margin-top: 40px;
+    background: #d4af37;
+    color: black;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .add-cart-btn:hover {
+        background: #f1c94a;
+        transform: translateY(-2px);
+    }
+
+/* REVIEW */
+
+.review-section {
+    margin-top: 100px;
+}
+
+    .review-section h2 {
+        margin-bottom: 30px;
+    }
+
+.review-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* RELATED */
+
+.related-section {
+    margin-top: 100px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.related-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+    .related-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 18px;
+        margin-bottom: 20px;
+    }
+
+    .related-card h4 {
+        margin-bottom: 10px;
+    }
+
+    .related-card p {
+        color: #d4af37;
+        margin-bottom: 20px;
+    }
+
+    .related-card a {
+        display: inline-block;
+        background: #d4af37;
+        color: black;
+        padding: 12px 22px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+/* TOAST */
+
+#toast-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+}
+
+.toast {
+    background: #111;
+    color: white;
+    border-left: 5px solid #d4af37;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    min-width: 260px;
+}
